@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore creative craft ideas and projects at Creative Corner.">
+  <title>Craft Ideas | Creative Corner</title>
+  <style>
+    :root{--pink:#e96b9b;--pink-dark:#cf477e;--pink-soft:#fff0f6;--ink:#46333d;--muted:#866f7a;--shadow:0 12px 35px rgba(176,82,123,.12)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:#fff}
+    a{text-decoration:none;color:inherit}
+    header{background:rgba(255,255,255,.97);box-shadow:0 3px 18px rgba(80,30,50,.06)}
+    .nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{font-size:23px;font-weight:800;color:var(--pink-dark)}
+    .logo span{color:var(--ink)}
+    .back{color:var(--pink-dark);font-weight:700;font-size:14px}
+    main{max-width:1120px;margin:auto;padding:35px 22px 70px}
+    .hero{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:38px;padding:24px 0 42px}
+    .kicker{color:var(--pink-dark);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:13px 0}
+    .intro{color:var(--muted);font-size:16px;line-height:1.8;max-width:560px}
+    .hero img{width:100%;height:330px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+    .ideas-heading{text-align:center;margin:10px 0 28px}
+    h2{font-size:clamp(27px,3vw,36px);margin:8px 0;color:var(--ink)}
+    .ideas-heading p{color:var(--muted);line-height:1.6;margin:0}
+    .ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .idea{border:1px solid #f6dce6;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(176,82,123,.07)}
+    .idea img{width:100%;height:220px;object-fit:cover;display:block}
+    .idea-body{padding:17px}
+    .idea h3{margin:0 0 8px;font-size:19px}
+    .idea p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 14px}
+    .materials{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700}
+    .not-found{text-align:center;padding:80px 15px}
+    .not-found p{color:var(--muted);line-height:1.7}
+    .home-link{display:inline-block;margin-top:12px;background:var(--pink);color:white;padding:12px 20px;border-radius:999px;font-weight:700}
+    footer{background:#fff5f9;border-top:1px solid #f8dce7;padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:10px}.hero img{height:280px}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.nav{padding:14px 17px}.logo{font-size:20px}.back{font-size:12px}main{padding:25px 17px 50px}.hero img{height:230px}.ideas{grid-template-columns:1fr}.idea img{height:210px}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="index.html">Creative <span>Corner</span> ✿</a>
+      <a class="back" href="index.html#categories">← All Categories</a>
+    </nav>
+  </header>
+  <main>
+    <section class="not-found" id="notFound" hidden>
+      <h1>Category not found</h1>
+      <p>कृपया homepage वरून एखादी craft category निवडा.</p>
+      <a class="home-link" href="index.html#categories">Explore Categories</a>
+    </section>
+    <div id="categoryContent" hidden>
+      <section class="hero">
+        <div>
+          <div class="kicker" id="categoryKicker"></div>
+          <h1 id="categoryTitle"></h1>
+          <p class="intro" id="categoryIntro"></p>
+        </div>
+        <img id="categoryImage" src="" alt="">
+      </section>
+      <section aria-labelledby="ideasTitle">
+        <div class="ideas-heading">
+          <div class="kicker">Choose your next project</div>
+          <h2 id="ideasTitle">Craft Ideas</h2>
+          <p>प्रत्येक कल्पनेसाठी फोटो आणि लागणारे साहित्य पाहा.</p>
+        </div>
+        <div class="ideas" id="ideaGrid"></div>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 Creative Corner · Made with ♡ for creative people</footer>
+  <script>
+    const categories={
+      "paper-craft":{
+        title:"Paper Craft",intro:"रंगीत कागदापासून फुले, बुकमार्क आणि सजावटीच्या वस्तू तयार करा.",image:"assets/paper-craft/panel-paper-craft.png",alt:"Paper craft project ideas",
+        ideas:[
+          {title:"Handmade Paper Flowers",image:"assets/paper-craft/handmade-paper-flowers.png",alt:"Colorful handmade paper flowers",description:"रंगीत कागदाची फुले बनवून सुंदर bouquet तयार करा.",materials:"रंगीत कागद · कात्री · गोंद"},
+          {title:"Paper Bookmarks",image:"assets/paper-craft/panel-paper-craft.png",alt:"Paper bookmarks and craft ideas",description:"पुस्तकांसाठी मजेदार आकारांचे bookmarks तयार करा.",materials:"जाड कागद · रंग · मार्कर"},
+          {title:"Paper Craft Organizer",image:"assets/paper-craft/paper-craft.png",alt:"Colorful paper craft supplies",description:"कागद आणि सजावटीच्या साहित्याने छोटा organizer बनवा.",materials:"कागद · कार्डबोर्ड · गोंद"},
+          {title:"Paper Roll Frog",image:"assets/paper-craft/paper-roll-frog.png",alt:"Green frog craft made from a paper roll",description:"जुन्या कागदी roll पासून मजेदार बेडूक तयार करा.",materials:"पेपर roll · रंगीत कागद · गोंद"},
+          {title:"Paper Flower Tree",image:"assets/paper-craft/paper-flower-tree.png",alt:"Colorful handmade paper flower tree",description:"रंगीत कागदी फुलांनी मोठे सजावटीचे झाड बनवा.",materials:"रंगीत कागद · कार्डबोर्ड · कात्री"}
+        ]
+      },
+      "handmade-jewellery":{
+        title:"Handmade Jewellery",intro:"मणी, धागे आणि रंगीत beads वापरून स्वतःचे दागिने तयार करा.",image:"assets/handmade-jewellery/panel-jewellery.png",alt:"Handmade necklace and earring ideas",
+        ideas:[
+          {title:"Tribal Necklace & Earrings",image:"assets/handmade-jewellery/handmade-jewellery.png",alt:"Handmade colorful necklace and earrings",description:"रंगीत beads आणि पारंपरिक pattern वापरून matching set बनवा.",materials:"मणी · धागा · hooks"},
+          {title:"Beaded Pendant Set",image:"assets/handmade-jewellery/panel-jewellery.png",alt:"Beaded handmade jewellery set",description:"मोठ्या pendant सोबत साधे matching earrings तयार करा.",materials:"Beads · pendant base · wire"},
+          {title:"Colorful Yarn Ball Necklace",image:"assets/handmade-jewellery/handmade-jewellery-thread-necklace.png",alt:"Colorful yarn bead necklace and matching earrings",description:"रंगीत धाग्याचे छोटे गोळे वापरून आकर्षक necklace आणि earrings बनवा.",materials:"रंगीत धागा · beads · jewellery hooks"},
+          {title:"Floral Shell Jewellery Set",image:"assets/handmade-jewellery/handmade-jewellery-floral-set.png",alt:"Pink floral handmade jewellery with shells and beads",description:"फुलांच्या आकाराचे beads आणि shells वापरून सुंदर set तयार करा.",materials:"मणी · shells · elastic thread"},
+          {title:"Blue Pendant Jewellery",image:"assets/handmade-jewellery/handmade-jewellery-blue-pendant.png",alt:"Blue handmade pendant necklace and earrings",description:"निळ्या रंगाच्या pendant सोबत matching earrings तयार करा.",materials:"कापडी pendant · धागा · beads"}
+        ]
+      },
+      "home-decor":{
+        title:"Home Decor",intro:"हाताने बनवलेल्या छोट्या गोष्टींनी घराला उबदार आणि खास रूप द्या.",image:"assets/home-decor/panel-home-decor.png",alt:"Handmade home decor projects",
+        ideas:[
+          {title:"Cozy DIY Room Decor",image:"assets/home-decor/diy-room-decor.png",alt:"Cozy room with warm lights and handmade decor",description:"फोटो, दिवे आणि सजावटीने खोलीला नवीन look द्या.",materials:"Fairy lights · फोटो · clips"},
+          {title:"Decorative Desk Organizer",image:"assets/home-decor/home-decor.png",alt:"Handmade desk organizer and home decor ideas",description:"जुन्या डब्यांना रंगवून उपयोगी desk organizer बनवा.",materials:"जुना डबा · रंग · ब्रश"},
+          {title:"Handmade Wall Hanging",image:"assets/home-decor/panel-home-decor.png",alt:"Colorful handmade wall decor ideas",description:"धागे आणि सजावटीच्या वस्तूंनी आकर्षक wall hanging तयार करा.",materials:"धागा · काठी · सजावट"},
+          {title:"Blue Floral Wall Hanging",image:"assets/home-decor/home-decor-blue-flower-hanging.png",alt:"Blue paper flowers and hanging cones wall decor",description:"कागदी फुले आणि लटकन वापरून भिंतीसाठी रंगीत सजावट बनवा.",materials:"रंगीत कागद · दोरा · गोंद"},
+          {title:"Heart Garland Wall Decor",image:"assets/home-decor/home-decor-heart-wall-hanging.png",alt:"Colorful hanging paper hearts above a bed",description:"रंगीत कागदी heart garland ने खोलीची भिंत सजवा.",materials:"रंगीत कागद · दोरा · tape"}
+        ]
+      },
+      "best-out-of-waste":{
+        title:"Best Out of Waste",intro:"जुन्या वस्तूंना नवे रूप देऊन उपयोगी आणि सुंदर crafts बनवा.",image:"assets/best-out-of-waste/panel-recycled-craft.png",alt:"Recycled newspaper craft artwork",
+        ideas:[
+          {title:"Recycled Bottle Decor",image:"assets/best-out-of-waste/best-out-of-waste.png",alt:"Upcycled craft ideas from reused materials",description:"जुन्या बाटल्या आणि डब्यांपासून घरासाठी सजावट बनवा.",materials:"जुनी बाटली · दोरी · रंग"},
+          {title:"Newspaper Wall Art",image:"assets/best-out-of-waste/panel-recycled-craft.png",alt:"Newspaper roll wall art craft",description:"जुन्या वर्तमानपत्राच्या rolls वापरून चौकट किंवा wall art करा.",materials:"वर्तमानपत्र · कार्डबोर्ड · गोंद"},
+          {title:"Paper Cup Windmill",image:"assets/best-out-of-waste/waste-paper-cup-propeller.png",alt:"Small windmill craft made from a used paper cup",description:"जुन्या paper cup आणि काड्यांपासून छोटा फिरणारा windmill बनवा.",materials:"जुना paper cup · कागद · काडी"},
+          {title:"Tin Can Face Planters",image:"assets/best-out-of-waste/waste-tin-can-planters.png",alt:"Painted tin cans decorated as face planters",description:"रिकाम्या tin cans रंगवून मजेदार चेहऱ्यांची कुंडी तयार करा.",materials:"रिकामा tin can · रंग · माती"},
+          {title:"Newspaper Straw House",image:"assets/best-out-of-waste/waste-newspaper-house.png",alt:"Small house model made from rolled newspaper",description:"वर्तमानपत्राच्या काड्यांपासून छोटा सजावटीचा घराचा model बनवा.",materials:"वर्तमानपत्र · गोंद · कार्डबोर्ड"}
+        ]
+      },
+      "kids-craft":{
+        title:"Kids Craft",intro:"मुलांसाठी सोपे, रंगीत आणि मजेदार craft projects करून पाहा.",image:"assets/kids-craft/panel-kids-craft.png",alt:"Fun paper crafts for kids",
+        ideas:[
+          {title:"Paper Carrot Friends",image:"assets/kids-craft/best-activity-craft.png",alt:"Cute carrot crafts for children",description:"कागदापासून गोंडस carrot characters बनवा.",materials:"रंगीत कागद · गोंद · मार्कर"},
+          {title:"Animal Bookmarks",image:"assets/kids-craft/panel-kids-craft.png",alt:"Cute animal bookmarks and paper crafts",description:"प्राण्यांचे चेहरे असलेले सोपे bookmarks बनवा.",materials:"जाड कागद · रंग · कात्री"},
+          {title:"Paper Ice Cream Card",image:"assets/kids-craft/kids-paper-ice-cream-card.png",alt:"Colorful handmade paper ice cream craft",description:"रंगीत कागदापासून गोड दिसणारे ice cream card बनवा.",materials:"रंगीत कागद · कात्री · गोंद"},
+          {title:"Paper Animal Crafts",image:"assets/kids-craft/kids-paper-animal-crafts.png",alt:"Paper mice, strawberries, caterpillar and rabbits",description:"कागदापासून छोटे प्राणी आणि फळांचे मजेदार crafts बनवा.",materials:"रंगीत कागद · मार्कर · गोंद"},
+          {title:"Handprint Sun Art",image:"assets/kids-craft/kids-handprint-sun-art.png",alt:"Smiling sun made with colorful handprints",description:"हातांचे ठसे वापरून रंगीत सूर्याचे चित्र तयार करा.",materials:"कागद · washable रंग · ब्रश"}
+        ]
+      },
+      "painting-drawing":{
+        title:"Painting & Drawing",intro:"रंग, रेषा आणि सोप्या techniques वापरून स्वतःची art तयार करा.",image:"assets/painting-drawing/panel-painting.png",alt:"Painting and drawing project ideas",
+        ideas:[
+          {title:"Warli Art",image:"assets/painting-drawing/painting-drawing.png",alt:"Colorful Warli style painting",description:"साध्या shapes वापरून पारंपरिक Warli चित्र रंगवा.",materials:"कागद · रंग · पेन्सिल"},
+          {title:"Watercolor Vase",image:"assets/painting-drawing/panel-painting.png",alt:"Simple watercolor vase illustration",description:"फुलदाणी आणि फुलांचे हलके watercolor चित्र काढा.",materials:"Watercolor · brush · paper"},
+          {title:"Ink Landscape Sketch",image:"assets/painting-drawing/painting-ink-landscape.png",alt:"Black ink landscape sketch with mountains and waterfall",description:"शेडिंग वापरून डोंगर आणि धबधब्याचे काळे-पांढरे चित्र काढा.",materials:"पेन्सिल · काळा pen · sketchbook"},
+          {title:"Colorful Landscape Painting",image:"assets/painting-drawing/painting-colorful-landscape.png",alt:"Colorful painting of a person walking through a green landscape",description:"हिरवे डोंगर आणि निसर्गाचे रंगीत चित्र तयार करा.",materials:"कागद · रंग · paint brush"},
+          {title:"Pencil Butterfly Sketch",image:"assets/painting-drawing/painting-pencil-butterfly.png",alt:"Detailed pencil drawing of a butterfly",description:"पेन्सिलने फुलपाखराचे पंख आणि बारीक details काढा.",materials:"पेन्सिल · sketchbook · eraser"}
+        ]
+      },
+      "festival-decor":{
+        title:"Festival Decor",intro:"सण आणि खास प्रसंगांसाठी घरची रंगीत सजावट स्वतः बनवा.",image:"assets/festival-decor/panel-festival-decor.png",alt:"Colorful festival decoration ideas",
+        ideas:[
+          {title:"Paper Lanterns",image:"assets/festival-decor/festival-decor.png",alt:"Handmade paper lanterns and festival lights",description:"रंगीत कागदाचे कंदील बनवून सणासाठी सजवा.",materials:"रंगीत कागद · दोरा · गोंद"},
+          {title:"Decorative Toran",image:"assets/festival-decor/panel-festival-decor.png",alt:"Colorful handmade festival toran",description:"दारासाठी रंगीत लटकन आणि तोरण तयार करा.",materials:"कागद · मणी · दोरा"},
+          {title:"Festival Kite Canopy",image:"assets/festival-decor/festival-kite-canopy.png",alt:"Colorful kites arranged overhead for festival decor",description:"रंगीत पतंगांनी अंगण किंवा कार्यक्रमाची जागा सजवा.",materials:"रंगीत पतंग · दोरा · clips"},
+          {title:"Paper Fan Garland",image:"assets/festival-decor/festival-paper-fan-garland.png",alt:"Bright paper fans and hanging garlands for a celebration",description:"रंगीत paper fans आणि माळांनी प्रवेशद्वार सजवा.",materials:"रंगीत कागद · दोरा · गोंद"},
+          {title:"Colorful Leaf Backdrop",image:"assets/festival-decor/festival-colorful-backdrop.png",alt:"Colorful leaf backdrop and decorated chair for an event",description:"रंगीत पानांच्या आकारांनी stage किंवा photo corner सजवा.",materials:"रंगीत कागद · कार्डबोर्ड · tape"}
+        ]
+      },
+      "gifts-cards":{
+        title:"Gifts & Cards",intro:"आपल्या जवळच्या व्यक्तींसाठी प्रेमाने handmade gifts आणि cards बनवा.",image:"assets/gifts-cards/panel-gifts-cards.png",alt:"Handmade cards and gift wrapping ideas",
+        ideas:[
+          {title:"Handmade Gift Wrap",image:"assets/gifts-cards/handmade-gift-ideas.png",alt:"Gift wrapped with a red ribbon",description:"भेटवस्तूला सुंदर कागद आणि ribbon ने सजवा.",materials:"Gift paper · ribbon · tag"},
+          {title:"Mini Gift Box",image:"assets/gifts-cards/gift-craft-1.png",alt:"Handmade paper gift box",description:"लहान भेटीसाठी रंगीत कागदाची box तयार करा.",materials:"रंगीत कागद · ribbon · गोंद"},
+          {title:"Floral Greeting Card",image:"assets/gifts-cards/gift-craft-2.png",alt:"Handmade floral greeting cards",description:"फुलांच्या सजावटीने खास greeting card बनवा.",materials:"Card paper · सजावटीची फुले · marker"},
+          {title:"Origami Pop-Up Gift Card",image:"assets/gifts-cards/gift-origami-pop-card.png",alt:"Folded handmade origami gift card",description:"कागदाच्या folds वापरून उघडल्यावर फुलणारे card बनवा.",materials:"रंगीत कागद · कात्री · गोंद"},
+          {title:"Handmade Greeting Cards",image:"assets/gifts-cards/gift-handmade-greeting-cards.png",alt:"A collection of colorful handmade greeting cards",description:"वेगवेगळ्या रंगांचे आणि संदेशांचे cards स्वतः सजवा.",materials:"Card paper · marker · सजावट"},
+          {title:"Paper Flower Card",image:"assets/gifts-cards/gift-paper-flower-card.png",alt:"Greeting card decorated with colorful rolled paper flowers",description:"रंगीत कागदी फुलांनी खास शुभेच्छा card सजवा.",materials:"रंगीत strips · card paper · गोंद"}
+        ]
+      }
+    };
+    const category=categories[new URLSearchParams(window.location.search).get("category")];
+    if(category){
+      document.title=category.title+" | Creative Corner";
+      document.getElementById("categoryKicker").textContent="Creative Corner · Craft Ideas";
+      document.getElementById("categoryTitle").textContent=category.title;
+      document.getElementById("categoryIntro").textContent=category.intro;
+      const categoryImage=document.getElementById("categoryImage");
+      categoryImage.src=category.image;
+      categoryImage.alt=category.alt;
+      document.getElementById("ideaGrid").innerHTML=category.ideas.map(idea=>
+        `<article class="idea"><img src="${idea.image}" alt="${idea.alt}"><div class="idea-body"><h3>${idea.title}</h3><p>${idea.description}</p><span class="materials">${idea.materials}</span></div></article>`
+      ).join("");
+      document.getElementById("categoryContent").hidden=false;
+    }else{
+      document.getElementById("notFound").hidden=false;
+    }
+  </script>
+</body>
+</html>
